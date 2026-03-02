@@ -11,3 +11,7 @@
 ## Option 3
 
 ![Option 3](./banner-option-3.png)
+
+## Option 4 (Connected Layout)
+
+![Option 4](./banner-option-4.png)

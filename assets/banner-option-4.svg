@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">pi-jj banner option 4</title>
+  <desc id="desc">Connected composition with checkpoints flowing into a central Pi bot and out to stacked PR layers.</desc>
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081a2f" />
+      <stop offset="50%" stop-color="#113354" />
+      <stop offset="100%" stop-color="#1f4b70" />
+    </linearGradient>
+    <linearGradient id="accent4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ceaff" />
+      <stop offset="50%" stop-color="#75ffdd" />
+      <stop offset="100%" stop-color="#96ffa2" />
+    </linearGradient>
+    <linearGradient id="panel4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b4169" />
+      <stop offset="100%" stop-color="#143554" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg4)" />
+
+  <g opacity="0.18" stroke="url(#accent4)" stroke-width="1.5" fill="none">
+    <path d="M0 68h220l36 28h136" />
+    <path d="M0 252h242l32-24h118" />
+    <path d="M808 52h180l18 16h194" />
+    <path d="M790 284h198l14-12h198" />
+  </g>
+
+  <g transform="translate(90 88)">
+    <rect x="0" y="0" width="300" height="144" rx="18" fill="#12395d" fill-opacity="0.56" stroke="#7ee8ff" stroke-opacity="0.35" />
+    <path d="M34 72h228" stroke="url(#accent4)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="34" cy="72" r="10" fill="#73ffe4" />
+    <circle cx="110" cy="72" r="10" fill="#7deeff" />
+    <circle cx="190" cy="72" r="10" fill="#94ffb3" />
+    <circle cx="262" cy="72" r="10" fill="#80f3ff" />
+    <path d="M110 72v40M190 72v30" stroke="#a2ddff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 7" />
+    <path d="M30 114h84M170 114h74" stroke="#9fe8ff" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+  </g>
+
+  <g transform="translate(600 160)">
+    <path d="M-210 0h82" stroke="url(#accent4)" stroke-width="4" stroke-linecap="round" />
+    <path d="M128 0h84" stroke="url(#accent4)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="0" cy="0" r="74" fill="#0f3558" stroke="#85ebff" stroke-width="3" stroke-opacity="0.65" />
+    <rect x="-42" y="-18" width="84" height="52" rx="14" fill="#1c537d" />
+    <circle cx="-18" cy="7" r="8" fill="#96ffe0" />
+    <circle cx="18" cy="7" r="8" fill="#96ffe0" />
+    <path d="M-20 26h40" stroke="#9defff" stroke-width="4" stroke-linecap="round" />
+    <path d="M0 -74v-18" stroke="#8eeeff" stroke-width="3" stroke-linecap="round" />
+    <circle cx="0" cy="-102" r="10" fill="#93ffbe" />
+    <circle cx="0" cy="0" r="92" fill="none" stroke="#79e9ff" stroke-opacity="0.28" stroke-dasharray="3 9" />
+  </g>
+
+  <g transform="translate(808 82)">
+    <rect x="8" y="10" width="286" height="70" rx="14" fill="url(#panel4)" />
+    <rect x="22" y="5" width="286" height="70" rx="14" fill="url(#panel4)" stroke="#7ee8ff" stroke-opacity="0.35" />
+    <rect x="36" y="0" width="286" height="70" rx="14" fill="url(#panel4)" stroke="#92ffc0" stroke-opacity="0.55" />
+    <path d="M66 30h160M66 48h124" stroke="#a2ecff" stroke-width="6" stroke-linecap="round" />
+    <circle cx="286" cy="38" r="10" fill="#11496d" stroke="#8ef4cb" />
+
+    <rect x="8" y="92" width="286" height="70" rx="14" fill="url(#panel4)" />
+    <rect x="22" y="87" width="286" height="70" rx="14" fill="url(#panel4)" stroke="#7ee8ff" stroke-opacity="0.35" />
+    <rect x="36" y="82" width="286" height="70" rx="14" fill="url(#panel4)" stroke="#92ffc0" stroke-opacity="0.55" />
+    <path d="M66 112h160M66 130h124" stroke="#a2ecff" stroke-width="6" stroke-linecap="round" />
+    <circle cx="286" cy="120" r="10" fill="#11496d" stroke="#8ef4cb" />
+  </g>
+
+  <text x="504" y="292" fill="#ebf9ff" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="44" font-weight="800" letter-spacing="1">pi-jj</text>
+</svg>
