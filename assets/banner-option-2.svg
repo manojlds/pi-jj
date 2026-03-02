@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">pi-jj banner option 2</title>
+  <desc id="desc">A coherent conceptual composition: checkpoint timeline feeding a stacked PR prism.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1c30" />
+      <stop offset="52%" stop-color="#163453" />
+      <stop offset="100%" stop-color="#224a6d" />
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7de9ff" />
+      <stop offset="50%" stop-color="#79ffda" />
+      <stop offset="100%" stop-color="#95ff9f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg2)" />
+
+  <g opacity="0.2" stroke="url(#accent2)" stroke-width="1.4" fill="none">
+    <path d="M0 64h260l30 24h180" />
+    <path d="M8 264h240l34-26h160" />
+    <path d="M760 286h220l24-22h196" />
+  </g>
+
+  <g transform="translate(92 92)">
+    <rect x="0" y="28" width="360" height="36" rx="18" fill="#0f3555" />
+    <path d="M24 46h308" stroke="url(#accent2)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="24" cy="46" r="10" fill="#74ffe5" />
+    <circle cx="124" cy="46" r="10" fill="#7cecff" />
+    <circle cx="212" cy="46" r="10" fill="#95ffb4" />
+    <circle cx="332" cy="46" r="10" fill="#7ef2ff" />
+    <path d="M124 46v82M212 46v72M332 46v60" stroke="#9adfff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 7" />
+  </g>
+
+  <g transform="translate(518 54)">
+    <polygon points="42,106 138,24 286,24 190,106" fill="#174468" stroke="#84ebff" stroke-opacity="0.55" />
+    <polygon points="42,106 190,106 190,236 42,236" fill="#143a5d" />
+    <polygon points="190,106 286,24 286,154 190,236" fill="#1f4e73" />
+    <path d="M74 134h84M74 162h72M74 190h96" stroke="#a2eaff" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+    <circle cx="250" cy="68" r="11" fill="#0f4768" stroke="#8ef4ca" />
+    <circle cx="250" cy="102" r="11" fill="#0f4768" stroke="#8ef4ca" />
+    <circle cx="250" cy="136" r="11" fill="#0f4768" stroke="#8ef4ca" />
+  </g>
+
+  <g transform="translate(908 88)">
+    <circle cx="92" cy="72" r="66" fill="#113657" stroke="#7fe9ff" stroke-opacity="0.5" stroke-width="3" />
+    <circle cx="92" cy="72" r="34" fill="#1b5078" />
+    <circle cx="92" cy="72" r="12" fill="#9affdf" />
+    <circle cx="92" cy="72" r="84" fill="none" stroke="#7de8ff" stroke-opacity="0.35" stroke-dasharray="3 9" />
+  </g>
+
+  <text x="458" y="286" fill="#e9f8ff" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="46" font-weight="800" letter-spacing="1">pi-jj</text>
+</svg>

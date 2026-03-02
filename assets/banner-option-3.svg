@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">pi-jj banner option 3</title>
+  <desc id="desc">Minimal conceptual mesh showing agent intelligence, checkpoints, and stacked progression.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091b31" />
+      <stop offset="56%" stop-color="#143557" />
+      <stop offset="100%" stop-color="#1d476b" />
+    </linearGradient>
+    <linearGradient id="accent3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#82ebff" />
+      <stop offset="50%" stop-color="#76ffdc" />
+      <stop offset="100%" stop-color="#97ffa4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg3)" />
+
+  <g opacity="0.18" stroke="url(#accent3)" stroke-width="1.5" fill="none">
+    <path d="M0 88h220l30 24h120" />
+    <path d="M0 236h240l28-20h130" />
+    <path d="M800 42h180l22 18h198" />
+  </g>
+
+  <g transform="translate(88 66)">
+    <rect x="0" y="0" width="390" height="188" rx="20" fill="#103657" fill-opacity="0.45" stroke="#7fe8ff" stroke-opacity="0.4" />
+    <circle cx="72" cy="50" r="12" fill="#79f0ff" />
+    <circle cx="166" cy="28" r="10" fill="#8dffb6" />
+    <circle cx="258" cy="62" r="11" fill="#77ffe0" />
+    <circle cx="328" cy="116" r="12" fill="#7cecff" />
+    <circle cx="198" cy="126" r="11" fill="#99ffad" />
+    <circle cx="82" cy="136" r="12" fill="#86eaff" />
+    <path d="M72 50L166 28L258 62L328 116L198 126L82 136Z" fill="none" stroke="url(#accent3)" stroke-width="3" />
+    <path d="M72 50L198 126M166 28L328 116M258 62L82 136" stroke="#9fddff" stroke-opacity="0.45" stroke-width="2" />
+  </g>
+
+  <g transform="translate(534 78)">
+    <rect x="16" y="16" width="286" height="56" rx="14" fill="#1a4369" />
+    <rect x="32" y="8" width="286" height="56" rx="14" fill="#1a4369" stroke="#7ee8ff" stroke-opacity="0.35" />
+    <rect x="48" y="0" width="286" height="56" rx="14" fill="#1a4369" stroke="#8fffc5" stroke-opacity="0.5" />
+    <path d="M84 28h146M84 44h118" stroke="#a2ebff" stroke-width="6" stroke-linecap="round" />
+    <circle cx="294" cy="36" r="10" fill="#0f496b" stroke="#8df4cc" />
+  </g>
+
+  <g transform="translate(520 188)">
+    <path d="M0 20h76l32-20h70l28 18h82l30-12h72" fill="none" stroke="url(#accent3)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="0" cy="20" r="8" fill="#75ffe2" />
+    <circle cx="108" cy="0" r="8" fill="#7deeff" />
+    <circle cx="206" cy="18" r="8" fill="#95ffb0" />
+    <circle cx="318" cy="6" r="8" fill="#81f1ff" />
+    <circle cx="390" cy="6" r="8" fill="#97ffa4" />
+  </g>
+
+  <text x="486" y="286" fill="#e9f8ff" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="46" font-weight="800" letter-spacing="1">pi-jj</text>
+</svg>
