@@ -5,46 +5,38 @@ description: Manage pi-jj stacked PR workflows safely. Use when the user wants j
 
 # JJ Stacked PR Flow
 
-Use this skill for stack-aware PR workflows in repos using the `pi-jj` extension.
+Use this skill for stack-aware PR workflows in repositories using the `pi-jj` extension.
 
 ## Goals
 
 - Inspect stack state before publishing.
-- Prefer safe dry-run behavior first.
-- Publish/update stacked PRs only after explicit user confirmation.
+- Prefer a safe dry-run first.
+- Publish or update PRs only after explicit user confirmation.
+- Never block the agent turn on an interactive TUI menu.
 
-## Preferred execution path
+## Agent workflow
 
-Use the `jj_stack_pr_flow` tool first (it executes the matching command directly by default):
+Use `jj_stack_pr_flow` directly. Tool calls run headlessly and return command notifications in the tool result.
 
-1. `action: "status"` → `/jj-stack-status`
-2. `action: "plan"` (optional) → `/jj-pr-plan ...` when the user wants explicit base/head mapping review
-3. `action: "publish", dryRun: true` → `/jj-pr-publish --dry-run ...`
-4. Ask user to confirm real publish
-5. `action: "publish", dryRun: false` (optional `draft`) → `/jj-pr-publish ...`
-6. `action: "sync"` → `/jj-pr-sync ...` to refresh PR state/labels
-7. after all PRs are merged, optional closeout: `action: "close"` → `/jj-stack-close --dry-run` then `/jj-stack-close`
+1. `action: "status"`
+2. Optionally `action: "plan"` when base/head mapping needs review.
+3. `action: "publish", dryRun: true`
+4. Ask for confirmation unless the user already explicitly requested publishing or landing.
+5. `action: "publish", dryRun: false` (optionally `draft: true`).
+6. `action: "sync"` to refresh PR state and labels.
+7. After all PRs merge, optionally dry-run and execute `action: "close"`.
+
+Read and validate the returned notification text after every tool call. Do not treat “Executed” alone as evidence that a PR was created; require a PR number/URL or verify with non-interactive `gh pr view`/`gh pr list`.
 
 ## Safety rules
 
-- Do **not** publish non-dry-run unless user explicitly asks.
-- If repo is not initialized for jj, run `action: "init"` (or ask user first if uncertain).
-- If publish fails due to auth, instruct user to run `gh auth login`.
-- After publish, summarize PR numbers/URLs and next actions.
+- Do **not** publish non-dry-run unless the user explicitly asks.
+- Keep `queue` false. Never queue `/jj-stack-status`, `/jj-pr-plan`, `/jj-pr-publish`, or `/jj-stack-close`; queued slash commands can open interactive TUI selectors and stall the workflow.
+- If the repository is not initialized for jj, use `action: "init"` or ask the user first if uncertain.
+- If publishing fails due to authentication, instruct the user to run `gh auth login`.
+- After publishing, summarize PR numbers/URLs and next actions.
+- “Land this” means publish and merge, not merely create a PR. Follow repository merge-queue policy and verify the merged state.
 
-## Fallback (if tool unavailable)
+## If the tool is unavailable
 
-Run slash commands directly in this order:
-
-```text
-/jj-stack-status
-# optional when user wants explicit plan output
-/jj-pr-plan [--remote origin]
-/jj-pr-publish --dry-run [--remote origin]
-# after explicit approval
-/jj-pr-publish [--draft] [--remote origin]
-/jj-pr-sync [--remote origin]
-# after all PRs are merged (optional cleanup)
-/jj-stack-close --dry-run [--remote origin]
-/jj-stack-close [--remote origin]
-```
+Do not inject or queue pi-jj slash commands from an agent turn. Use direct, non-interactive `jj`, `git`, and `gh` commands, or ask the user to run the interactive slash command manually. Always inspect repository state before mutating bookmarks or PRs.
