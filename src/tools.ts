@@ -25,6 +25,37 @@ function formatCommand(name: string, args: string): string {
   return args ? `${name} ${args}` : name;
 }
 
+type CapturedNotification = {
+  message: string;
+  level: string;
+};
+
+function createHeadlessContext(ctx: ExtensionContext): {
+  ctx: ExtensionContext;
+  notifications: CapturedNotification[];
+} {
+  const notifications: CapturedNotification[] = [];
+  const ui = new Proxy(ctx.ui, {
+    get(target, property, receiver) {
+      if (property === "notify") {
+        return (message: string, level = "info") => {
+          notifications.push({ message, level });
+        };
+      }
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const headlessCtx = new Proxy(ctx, {
+    get(target, property, receiver) {
+      if (property === "hasUI") return false;
+      if (property === "ui") return ui;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+
+  return { ctx: headlessCtx, notifications };
+}
+
 async function executeAction(runtime: PiJjRuntime, action: string, args: string, ctx: ExtensionContext): Promise<string> {
   if (action === "status") {
     await runtime.commandJjStackStatus(args, ctx);
@@ -184,14 +215,21 @@ export function registerTools(pi: ExtensionAPI, runtime: PiJjRuntime) {
       }
 
       try {
-        const executedCommand = await executeAction(runtime, action, args, ctx);
+        // LLM tools must never open a blocking TUI selector or confirmation.
+        // Capture command notifications and return them to the model instead.
+        const headless = createHeadlessContext(ctx);
+        const executedCommand = await executeAction(runtime, action, args, headless.ctx);
+        const output = headless.notifications.map(({ message }) => message).join("\n\n");
+        const failed = headless.notifications.some(({ level }) => level === "error");
+        const summary = `Executed ${executedCommand}${note ? ` (${note})` : ""}.`;
         return {
-          content: [{ type: "text", text: `Executed ${executedCommand}${note ? ` (${note})` : ""}.` }],
+          content: [{ type: "text", text: output ? `${summary}\n\n${output}` : summary }],
           details: {
             ...detailsBase,
             command: executedCommand,
-            note,
-            ok: true,
+            note: failed ? headless.notifications.filter(({ level }) => level === "error").map(({ message }) => message).join("; ") : note,
+            notifications: headless.notifications,
+            ok: !failed,
           },
         };
       } catch (error) {
